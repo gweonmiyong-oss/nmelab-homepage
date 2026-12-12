@@ -45,6 +45,12 @@
 /* ============================================================
    도장 · 직인 · 사인 만들기 — 공용 앱 스타일 (미니앱/홈페이지 공용)
    ============================================================ */
+/* 도장·전각 느낌 글꼴 3종 — SIL 오픈 폰트 라이선스(OFL) 1.1
+   궁서(Gungsuh), 동해독도(East Sea Dokdo), 연성(Yeon Sung)
+   파일: fonts/ 폴더 · 라이선스 전문: fonts/OFL.txt */
+@font-face{font-family:"Gungsuh";src:url("fonts/gungsuh.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"East Sea Dokdo";src:url("fonts/dokdo.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Yeon Sung";src:url("fonts/yeonsung.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 .st-app{
   --paper:#f7f4ec; --paper2:#fbf8f1; --card:#fffdf8; --line:#e7dece; --line2:#f0e9db;
   --ink:#2b241d; --ink2:#5b4f42; --muted:#8c7f6d; --faint:#a99b87;
@@ -314,6 +320,7 @@ button{background:none;border:0;cursor:pointer}
       <p>세로 막도장은 이름 석 자를 꽉 차게, 기관 직인은 이름을 3×3 격자로, 사인은 손가락으로 직접 그리거나 필기체로 씁니다. 테두리·색·투명도·글씨체를 고른 뒤 배경이 투명한 1000×1000 PNG로 내려받아 문서에 바로 붙이세요. 설치도 회원가입도 필요 없습니다.</p>
       <div class="badges">
         <span class="badge">투명 PNG 저장</span>
+        <span class="badge">궁서·동해독도·연성 도장체 3종</span>
         <span class="badge badge--gray">고해상도 1000×1000</span>
         <span class="badge badge--gray">상업용 무료 글꼴만 사용</span>
       </div>
@@ -509,7 +516,7 @@ button{background:none;border:0;cursor:pointer}
           <h2><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6 5 6.4v5.2c0 4.2 3 7.1 7 8.8 4-1.7 7-4.6 7-8.8V6.4L12 3.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 12.1 11.3 14l3.6-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>알아 두세요</h2>
           <ul>
             <li>법적 효력이 있는 인감은 구청·등기소의 인감 등록을 거쳐야 합니다.</li>
-            <li>글꼴은 모두 상업적 이용이 가능한 무료 글꼴입니다.</li>
+            <li>글꼴은 모두 상업적 이용이 가능한 무료 글꼴입니다. 궁서·동해독도·연성체는 SIL 오픈 폰트 라이선스(OFL)로 배포되어 웹·앱에 자유롭게 넣어 쓸 수 있습니다.</li>
             <li>모든 작업이 브라우저 안에서만 이뤄지고, 입력한 이름은 서버로 보내지 않습니다.</li>
           </ul>
         </div>
@@ -556,6 +563,9 @@ button{background:none;border:0;cursor:pointer}
   var DEFAULTS = {"seal": "홍길동", "jik": "뉴미디어교육연구소", "sign": "홍길동"};
 
   var FONTS = [
+    { id:'gungsuh',   label:'궁서',   css:'"Gungsuh", "Batang", serif' },
+    { id:'dokdo',     label:'독도',   css:'"East Sea Dokdo", cursive' },
+    { id:'yeonsung',  label:'연성',   css:'"Yeon Sung", cursive' },
     { id:'dohyeon',   label:'도현',   css:'"Do Hyeon", sans-serif' },
     { id:'black',     label:'검은고딕', css:'"Black Han Sans", sans-serif' },
     { id:'jua',       label:'주아',   css:'"Jua", sans-serif' },
@@ -787,7 +797,7 @@ button{background:none;border:0;cursor:pointer}
   function drawSignType(ctx) {
     var txt = String(state.text.sign || '').trim();
     if (!txt) return;
-    var f = FONT[state.font.sign] || FONTS[6];
+    var f = FONT[state.font.sign] || FONT.nanumpen || FONTS[0];
     var bold = state.weight.sign;
     var m = inkMetrics(txt, state.font.sign, bold);
     var maxW = S * 0.82, maxH = S * 0.36;
