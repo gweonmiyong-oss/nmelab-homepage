@@ -1298,6 +1298,17 @@ button{background:none;border:0;cursor:pointer}
   syncUI();
   renderNow();
 
+  if (document.fonts && document.fonts.load) {
+    var jobs = [];
+    FONTS.forEach(function (f) {
+      var fam = f.css.split(',')[0].trim();
+      jobs.push(document.fonts.load('400 100px ' + fam));
+      jobs.push(document.fonts.load('700 100px ' + fam));
+    });
+    Promise.all(jobs.map(function (p) { return p.catch(function () { return null; }); })).then(function () {
+      redrawFontThumbs(); renderNow();
+    });
+  }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { redrawFontThumbs(); renderNow(); });
   }
