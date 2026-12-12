@@ -647,7 +647,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
       var rIn = Math.max(r - sw / 2 - padIn, W * 0.06);
       if (lay === 'row') { bw = rIn * 1.36; bh = rIn * 0.92; }
       else if (lay === 'grid') { bw = rIn * 1.14; bh = rIn * 1.18; }
-      else if (lay === 'wrap') { bw = rIn * 1.30; bh = rIn * 1.30; }
+      else if (lay === 'wrap') { bw = rIn * 1.70; bh = rIn * 1.28; }
       else { bw = rIn * 1.04; bh = rIn * 1.20; }
       box = { x: W / 2 - bw / 2, y: W / 2 - bh / 2, w: bw, h: bh };
 
@@ -703,10 +703,10 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
         widest = Math.max(widest, ctx.measureText(lines[i1]).width);
       }
       var ratio = Math.max(widest / 120, 0.42);
-      var fs = Math.min(box.w / ratio, box.h / (lines.length * 1.16)) * 0.96 * factor;
+      var fs = Math.min(box.w / ratio, box.h / (lines.length * 1.14)) * 1.0 * factor;
       fs = Math.max(fs, 4);
       setFont(fs);
-      var lh = fs * 1.16;
+      var lh = fs * 1.14;
       var startY = W / 2 - (lines.length - 1) * lh / 2;
       for (var i2 = 0; i2 < lines.length; i2++) {
         ctx.fillText(lines[i2], W / 2, startY + i2 * lh);
