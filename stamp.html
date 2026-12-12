@@ -351,6 +351,13 @@ button{background:none;border:0;cursor:pointer}
           <input id="txtSeal" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="예: 홍길동">
           <span class="st-count" id="cntSeal">0/6</span>
         </div>
+        <div class="st-row" style="margin-top:9px">
+          <span class="st-row__l">글자 방향</span>
+          <div class="st-seg st-rotseg" id="rotSegSeal" data-target="seal" role="group" aria-label="글자 방향">
+            <button type="button" data-rot="0" aria-pressed="true">바로 세우기</button>
+            <button type="button" data-rot="1" aria-pressed="false">90° 돌리기</button>
+          </div>
+        </div>
       </section>
 
       <!-- 글자 : 직인 -->
@@ -369,7 +376,7 @@ button{background:none;border:0;cursor:pointer}
         </div>
         <div class="st-row">
           <span class="st-row__l">글자 방향</span>
-          <div class="st-seg" id="rotSeg" role="group" aria-label="글자 방향">
+          <div class="st-seg st-rotseg" id="rotSeg" data-target="jik" role="group" aria-label="글자 방향">
             <button type="button" data-rot="1" aria-pressed="true">90° 돌리기</button>
             <button type="button" data-rot="0" aria-pressed="false">바로 세우기</button>
           </div>
@@ -599,6 +606,7 @@ button{background:none;border:0;cursor:pointer}
     border: { seal: 'e2', jik: 's2', sign: 'none' },
     cols: 'auto',
     rot: true,
+    rotSeal: false,
     size: { seal: 100, jik: 100 },
     ink: '#9c1d18',
     bg: '#ffffff',
@@ -727,7 +735,7 @@ button{background:none;border:0;cursor:pointer}
     var cellH = box.h / n;
     for (var i = 0; i < n; i++) {
       drawGlyph(ctx, chars[i], box.x + box.w / 2, box.y + cellH * (i + 0.5),
-        box.w * 0.94, cellH * 0.99, state.font.seal, state.weight.seal, false,
+        box.w * 0.94, cellH * 0.99, state.font.seal, state.weight.seal, state.rotSeal,
         state.ink, inkAlpha(), state.size.seal / 100);
     }
   }
@@ -1010,6 +1018,7 @@ button{background:none;border:0;cursor:pointer}
 
     $$('#colsSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cols === state.cols)); });
     $$('#rotSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.rot === '1') === state.rot)); });
+    $$('#rotSegSeal button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.rot === '1') === state.rotSeal)); });
     $$('#signSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.signmode === state.signMode)); });
     $$('#penSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.pen) === state.pen)); });
 
@@ -1125,6 +1134,7 @@ button{background:none;border:0;cursor:pointer}
     state.border.sign = get('border.sign', state.border.sign);
     state.cols = get('cols', state.cols);
     state.rot = get('rot', state.rot);
+    state.rotSeal = get('rot.seal', state.rotSeal);
     state.size.seal = get('size.seal', state.size.seal);
     state.size.jik = get('size.jik', state.size.jik);
     state.ink = get('ink', state.ink);
@@ -1213,12 +1223,15 @@ button{background:none;border:0;cursor:pointer}
       renderNow();
     });
   });
-  $$('#rotSeg button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.rot = b.dataset.rot === '1';
-      put('rot', state.rot);
-      $$('#rotSeg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      renderNow();
+  $$('.st-rotseg').forEach(function (seg) {
+    $$('button', seg).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.rot === '1';
+        if (seg.dataset.target === 'seal') { state.rotSeal = v; put('rot.seal', v); }
+        else { state.rot = v; put('rot', v); }
+        $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        renderNow();
+      });
     });
   });
   $$('#signSeg button').forEach(function (b) {
