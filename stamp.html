@@ -410,6 +410,10 @@ button{background:none;border:0;cursor:pointer}
       <section class="st-card">
         <div class="st-h">테두리 <span>라인 없이도 됩니다</span><em class="st-h__r" aria-hidden="true">옆으로 →</em></div>
         <div class="st-stripwrap"><div class="st-strip" id="borderStrip" role="group" aria-label="테두리"></div></div>
+        <div class="st-slide" id="borderWRow" style="margin-top:8px">
+          <div class="st-slide__top"><span class="st-slide__n">테두리 굵기</span><span class="st-slide__v" id="vBorderW">17px</span></div>
+          <input type="range" id="rBorderW" min="4" max="42" step="1" value="17" aria-label="테두리 굵기">
+        </div>
       </section>
 
       <!-- 색 -->
@@ -604,6 +608,7 @@ button{background:none;border:0;cursor:pointer}
     font: { seal: 'dohyeon', jik: 'dohyeon', sign: 'nanumpen' },
     weight: { seal: false, jik: false, sign: false },
     border: { seal: 'e2', jik: 's2', sign: 'none' },
+    borderW: { seal: 17, jik: 17, sign: 12 },
     cols: 'auto',
     rot: false,
     rotSeal: false,
@@ -625,6 +630,12 @@ button{background:none;border:0;cursor:pointer}
     var id = state.border[state.mode];
     for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
     return list[0];
+  }
+  function borderWidth() {
+    var b = borderDef();
+    if (!b || !b.w) return 0;
+    var w = state.borderW[state.mode];
+    return (typeof w === 'number' && w > 0) ? w : b.w;
   }
 
   /* ---------- 도형 ---------- */
@@ -730,7 +741,7 @@ button{background:none;border:0;cursor:pointer}
     var chars = Array.from(String(state.text.seal || '').replace(/\s+/g, '')).slice(0, 6);
     if (!chars.length) return;
     var g = geom(borderDef().shape === 'circle' ? 'circle' : 'ellipse');
-    var box = innerBox(g, borderDef().w);
+    var box = innerBox(g, borderWidth());
     var n = chars.length || 1;
     var cellH = box.h / n;
     for (var i = 0; i < n; i++) {
@@ -759,7 +770,7 @@ button{background:none;border:0;cursor:pointer}
     rows.forEach(function (r) { cols = Math.max(cols, r.length); });
     var shape = borderDef().shape;
     var g = geom(shape === 'circle' ? 'circle' : 'rect');
-    var box = innerBox(g, borderDef().w);
+    var box = innerBox(g, borderWidth());
     var cw = box.w / cols, chh = box.h / rows.length;
     for (var r = 0; r < rows.length; r++) {
       var row = rows[r];
@@ -834,6 +845,7 @@ button{background:none;border:0;cursor:pointer}
     var b = borderDef();
     var g = geom(b.shape);
 
+    var bw = borderWidth();
     if (b.shape !== 'none' && b.shape !== 'underline') {
       if (!state.bgT) {
         ctx.save();
@@ -842,19 +854,19 @@ button{background:none;border:0;cursor:pointer}
         ctx.fill();
         ctx.restore();
       }
-      if (b.w > 0) {
+      if (bw > 0) {
         ctx.save();
         pathShape(ctx, g);
-        ctx.lineWidth = b.w;
+        ctx.lineWidth = bw;
         ctx.strokeStyle = state.ink;
         ctx.lineJoin = 'round';
         ctx.stroke();
         ctx.restore();
       }
-    } else if (b.shape === 'underline' && b.w > 0) {
+    } else if (b.shape === 'underline' && bw > 0) {
       ctx.save();
       ctx.strokeStyle = state.ink;
-      ctx.lineWidth = b.w;
+      ctx.lineWidth = bw;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(S * 0.16, S * 0.80);
@@ -1032,6 +1044,15 @@ button{background:none;border:0;cursor:pointer}
     $('#vSize').textContent = sz + '%';
 
     $$('#borderStrip .st-opt').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.border === state.border[state.mode])); });
+    var bw = borderWidth();
+    var bwRow = $('#borderWRow');
+    if (bwRow) {
+      bwRow.hidden = bw <= 0;
+      if (bw > 0) {
+        $('#rBorderW').value = String(bw);
+        $('#vBorderW').textContent = bw + 'px';
+      }
+    }
     $$('#fontStrip .st-opt').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.font === state.font[state.mode])); });
 
     $('#saveLabel').textContent = state.mode === 'sign' ? '사인 이미지 저장' : '도장 이미지 저장';
@@ -1120,6 +1141,9 @@ button{background:none;border:0;cursor:pointer}
     state.border.seal = get('border.seal', state.border.seal);
     state.border.jik = get('border.jik', state.border.jik);
     state.border.sign = get('border.sign', state.border.sign);
+    state.borderW.seal = get('borderW.seal', state.borderW.seal);
+    state.borderW.jik = get('borderW.jik', state.borderW.jik);
+    state.borderW.sign = get('borderW.sign', state.borderW.sign);
     state.cols = get('cols', state.cols);
     state.rot = get('rot', state.rot);
     state.rotSeal = get('rot.seal', state.rotSeal);
@@ -1252,8 +1276,20 @@ button{background:none;border:0;cursor:pointer}
     if (!b) return;
     state.border[state.mode] = b.dataset.border;
     put('border.' + state.mode, state.border[state.mode]);
-    $$('#borderStrip .st-opt').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var def = borderDef();
+    if (def && def.w > 0) {
+      state.borderW[state.mode] = def.w;
+      put('borderW.' + state.mode, def.w);
+    }
+    syncUI();
     renderNow();
+  });
+  on('#rBorderW', 'input', function (e) {
+    var v = Number(e.target.value);
+    state.borderW[state.mode] = v;
+    put('borderW.' + state.mode, v);
+    $('#vBorderW').textContent = v + 'px';
+    render();
   });
   on('#fontStrip', 'click', function (e) {
     var b = e.target.closest('.st-opt');
