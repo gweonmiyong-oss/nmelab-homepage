@@ -656,26 +656,60 @@ button{background:none;border:0;cursor:pointer}
     return { x:g.cx - hw, y:g.cy - hh, w:hw * 2, h:hh * 2 };
   }
 
+  /* ---------- 글자 잉크 상자 (font metrics 대신 실제 픽셀 측정) ---------- */
+  var INK = {};
+  function inkMetrics(str, fontId, bold) {
+    var key = str + '|' + fontId + '|' + (bold ? 1 : 0);
+    if (INK[key]) return INK[key];
+    var f = FONT[fontId] || FONTS[0];
+    var T = 220, base = 160;
+    var t = document.createElement('canvas');
+    t.width = T; t.height = T;
+    var tx = t.getContext('2d');
+    tx.font = (bold ? '700 ' : '400 ') + '100px ' + f.css;
+    tx.textAlign = 'left';
+    tx.textBaseline = 'alphabetic';
+    tx.fillStyle = '#000';
+    tx.fillText(str, 50, base);
+    var d = tx.getImageData(0, 0, T, T).data;
+    var minX = T, minY = T, maxX = -1, maxY = -1;
+    for (var y = 0; y < T; y++) {
+      for (var x = 0; x < T; x++) {
+        if (d[(y * T + x) * 4 + 3] > 30) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) { INK[key] = { w: 100, h: 100, ox: 0, oy: 0 }; return INK[key]; }
+    INK[key] = {
+      w: maxX - minX + 1 + (bold ? 3 : 0),
+      h: maxY - minY + 1 + (bold ? 3 : 0),
+      ox: (minX + maxX) / 2 - 50,
+      oy: (minY + maxY) / 2 - base
+    };
+    return INK[key];
+  }
+  function clearInk() { INK = {}; }
+
   /* ---------- 글자 하나를 칸에 꽉 차게 ---------- */
   function drawGlyph(ctx, ch, cx, cy, maxW, maxH, fontId, bold, rotate, color, alpha, scaleF) {
     if (!ch || ch === ' ') return;
     var f = FONT[fontId] || FONTS[0];
+    var m = inkMetrics(ch, fontId, bold);
+    var bw = rotate ? maxH : maxW;
+    var bh = rotate ? maxW : maxH;
+    var s = Math.min(bw / m.w, bh / m.h) * (scaleF || 1);
     ctx.save();
     ctx.translate(cx, cy);
     if (rotate) ctx.rotate(Math.PI / 2);
+    ctx.scale(s, s);
+    ctx.translate(-m.ox, -m.oy);
     ctx.font = (bold ? '700 ' : '400 ') + '100px ' + f.css;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    var m = ctx.measureText(ch);
-    var iw = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || 70;
-    var ih = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 100;
-    var bw = rotate ? maxH : maxW;
-    var bh = rotate ? maxW : maxH;
-    var s = Math.min(bw / iw, bh / ih) * (scaleF || 1);
-    var ix = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
-    var iy = (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
-    ctx.scale(s, s);
-    ctx.translate(-ix, -iy);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
     ctx.fillText(ch, 0, 0);
@@ -736,19 +770,15 @@ button{background:none;border:0;cursor:pointer}
     if (!txt) return;
     var f = FONT[state.font.sign] || FONTS[6];
     var bold = state.weight.sign;
-    ctx.save();
-    ctx.font = (bold ? '700 ' : '400 ') + '200px ' + f.css;
-    var m = ctx.measureText(txt);
-    var iw = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || 400;
-    var ih = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 200;
+    var m = inkMetrics(txt, state.font.sign, bold);
     var maxW = S * 0.82, maxH = S * 0.36;
-    var s = Math.min(maxW / iw, maxH / ih);
+    var s = Math.min(maxW / m.w, maxH / m.h);
+    ctx.save();
     ctx.translate(S / 2, S * 0.46);
     ctx.rotate(-0.035);
     ctx.scale(s, s);
-    var ix = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
-    var iy = (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
-    ctx.translate(-ix, -iy);
+    ctx.translate(-m.ox, -m.oy);
+    ctx.font = (bold ? '700 ' : '400 ') + '100px ' + f.css;
     ctx.globalAlpha = inkAlpha();
     ctx.fillStyle = state.ink;
     ctx.textAlign = 'left';
@@ -1306,13 +1336,13 @@ button{background:none;border:0;cursor:pointer}
       jobs.push(document.fonts.load('700 100px ' + fam));
     });
     Promise.all(jobs.map(function (p) { return p.catch(function () { return null; }); })).then(function () {
-      redrawFontThumbs(); renderNow();
+      clearInk(); redrawFontThumbs(); renderNow();
     });
   }
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { redrawFontThumbs(); renderNow(); });
+    document.fonts.ready.then(function () { clearInk(); redrawFontThumbs(); renderNow(); });
   }
-  window.addEventListener('load', function () { redrawFontThumbs(); renderNow(); });
+  window.addEventListener('load', function () { clearInk(); redrawFontThumbs(); renderNow(); });
 })();
 </script>
 </body>
