@@ -670,20 +670,20 @@ button{background:none;border:0;cursor:pointer}
     var key = str + '|' + fontId + '|' + (bold ? 1 : 0);
     if (INK[key]) return INK[key];
     var f = FONT[fontId] || FONTS[0];
-    var T = 220, base = 160;
+    var TW = 620, TH = 240, base = 170, left = 20;
     var t = document.createElement('canvas');
-    t.width = T; t.height = T;
+    t.width = TW; t.height = TH;
     var tx = t.getContext('2d');
     tx.font = (bold ? '700 ' : '400 ') + '100px ' + f.css;
     tx.textAlign = 'left';
     tx.textBaseline = 'alphabetic';
     tx.fillStyle = '#000';
-    tx.fillText(str, 50, base);
-    var d = tx.getImageData(0, 0, T, T).data;
-    var minX = T, minY = T, maxX = -1, maxY = -1;
-    for (var y = 0; y < T; y++) {
-      for (var x = 0; x < T; x++) {
-        if (d[(y * T + x) * 4 + 3] > 30) {
+    tx.fillText(str, left, base);
+    var d = tx.getImageData(0, 0, TW, TH).data;
+    var minX = TW, minY = TH, maxX = -1, maxY = -1;
+    for (var y = 0; y < TH; y++) {
+      for (var x = 0; x < TW; x++) {
+        if (d[(y * TW + x) * 4 + 3] > 30) {
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
@@ -695,7 +695,7 @@ button{background:none;border:0;cursor:pointer}
     INK[key] = {
       w: maxX - minX + 1 + (bold ? 3 : 0),
       h: maxY - minY + 1 + (bold ? 3 : 0),
-      ox: (minX + maxX) / 2 - 50,
+      ox: (minX + maxX) / 2 - left,
       oy: (minY + maxY) / 2 - base
     };
     return INK[key];
