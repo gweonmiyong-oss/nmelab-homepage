@@ -1007,6 +1007,7 @@ button{background:none;border:0;cursor:pointer}
         <a href="#instructor">대표 강사</a>
         <a href="#record">출강 실적</a>
         <a href="#faq">자주 묻는 질문</a>
+        <a href="stamp.html">도장 만들기</a>
       </nav>
       <div class="hd__r2end">
         <a href="tel:+821090645855">상담 010-9064-5855</a>
@@ -1034,6 +1035,7 @@ button{background:none;border:0;cursor:pointer}
           <a href="#instructor">대표 강사 · 경력</a>
           <a href="#instructor">보유 자격 · 저서</a>
           <a href="#record">출강 실적 · 만족도</a>
+          <a href="stamp.html">도장 만들기 <span>무료 도구</span></a>
           <a href="https://blog.naver.com/leadermom09" target="_blank" rel="noopener noreferrer">네이버 블로그 <span>새 창</span></a>
           <a href="#contact">강의 의뢰</a>
         </div>
@@ -1073,6 +1075,7 @@ button{background:none;border:0;cursor:pointer}
       <a href="#instructor">대표 강사 <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#record">출강 실적 <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#faq">자주 묻는 질문 <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="stamp.html">도장 만들기 <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://blog.naver.com/leadermom09" target="_blank" rel="noopener noreferrer">블로그 <svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#contact">강의 의뢰 <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -1894,6 +1897,7 @@ button{background:none;border:0;cursor:pointer}
           <li><a href="#instructor">대표 강사</a></li>
           <li><a href="#record">출강 실적</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="stamp.html">도장 만들기</a></li>
           <li><a href="https://blog.naver.com/leadermom09" target="_blank" rel="noopener noreferrer">네이버 블로그</a></li>
         </ul>
       </div>
@@ -2140,6 +2144,7 @@ button{background:none;border:0;cursor:pointer}
     { t: '시니어 대상 AI·스마트폰 교육은 어떤 수준인가요?', m: '자주 묻는 질문', k: '시니어 수준 스마트폰 교육 질문 faq', go: '#faq', faq: 2 },
     { t: '등록민간자격 3종은 어떻게 취득하나요?', m: '자주 묻는 질문', k: '자격 취득 응시 방법 비용 질문 faq', go: '#faq', faq: 3 },
     { t: '출강 가능 지역과 강의 예산 기준은?', m: '자주 묻는 질문', k: '출강 지역 예산 강의료 비용 질문 faq', go: '#faq', faq: 4 },
+    { t: '도장 만들기 · 온라인 도장 생성기', m: '무료 도구', k: '도장 인감 막도장 이름도장 법인인감 결재도장 도장만들기 생성기 png 투명 배경 무료 도구', go: 'stamp.html' },
     { t: '강의 의뢰 · 강의 의뢰서 작성', m: '문의', k: '의뢰 강의 요청 문의 폼 예산 일정 인원 연락처', go: '#contact' }
   ];
 
@@ -2217,6 +2222,12 @@ button{background:none;border:0;cursor:pointer}
     if (!item) return;
     closeSearch();
     if (searchInput) searchInput.blur();
+
+    /* 다른 페이지로 연결되는 항목 */
+    if (item.go && item.go.charAt(0) !== '#') {
+      window.location.href = item.go;
+      return;
+    }
 
     if (typeof item.faq === 'number') {
       var faqItems = $$('#faqList .faq__item');
