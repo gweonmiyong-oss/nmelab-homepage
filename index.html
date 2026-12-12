@@ -485,6 +485,7 @@ button{background:none;border:0;cursor:pointer}
 /* ---------- 5. 헤더 ---------- */
 .hd{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-2);transition:box-shadow .3s var(--ease)}
 .hd.is-scrolled{box-shadow:0 8px 24px -18px rgba(24,24,27,.35);border-bottom-color:var(--line)}
+.hd>.wrap{max-width:1240px}
 .hd__r1{display:flex;align-items:center;gap:18px;height:74px}
 .hd__logo{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
 .hd__logo img{width:40px;height:40px;border-radius:11px;flex:none}
@@ -531,10 +532,10 @@ button{background:none;border:0;cursor:pointer}
 .menu-btn svg{width:15px;height:15px}
 .menu-btn[aria-expanded="true"]{background:var(--green-3)}
 .hd__nav{display:flex;align-items:center;gap:2px;min-width:0}
-.hd__nav a{display:block;padding:9px 9px;border-radius:9px;font-size:13.8px;font-weight:600;color:var(--body-c);letter-spacing:-.02em;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease)}
+.hd__nav a{display:block;padding:9px 11px;border-radius:9px;font-size:14px;font-weight:600;color:var(--body-c);letter-spacing:-.02em;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease)}
 .hd__nav a:hover{background:var(--soft-2);color:var(--ink)}
 .hd__nav a.is-active{color:var(--green-3);background:var(--tint-2)}
-.hd__r2end{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;font-size:12.2px;color:var(--muted);padding-left:10px}
+.hd__r2end{margin-left:auto;display:flex;align-items:center;gap:9px;flex:none;font-size:12.4px;color:var(--muted);padding-left:14px}
 .hd__r2end a{font-weight:700;color:var(--ink-2)}
 .hd__r2end a:hover{color:var(--green-3)}
 .hd__blog{display:inline-flex;align-items:center;gap:4px;color:var(--green-3)!important}
