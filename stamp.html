@@ -782,7 +782,7 @@ button{background:none;border:0;cursor:pointer}
     var maxW = S * 0.82, maxH = S * 0.36;
     var s = Math.min(maxW / m.w, maxH / m.h);
     ctx.save();
-    ctx.translate(S / 2, S * 0.46);
+    ctx.translate(S / 2, S * 0.50);
     ctx.rotate(-0.035);
     ctx.scale(s, s);
     ctx.translate(-m.ox, -m.oy);
@@ -793,18 +793,6 @@ button{background:none;border:0;cursor:pointer}
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(txt, 0, 0);
     if (bold) { ctx.lineWidth = 4; ctx.strokeStyle = state.ink; ctx.strokeText(txt, 0, 0); }
-    ctx.restore();
-
-    /* 서명 밑 획 */
-    ctx.save();
-    ctx.globalAlpha = inkAlpha() * 0.85;
-    ctx.strokeStyle = state.ink;
-    ctx.lineWidth = S * 0.011;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(S * 0.20, S * 0.665);
-    ctx.bezierCurveTo(S * 0.40, S * 0.625, S * 0.62, S * 0.70, S * 0.80, S * 0.652);
-    ctx.stroke();
     ctx.restore();
   }
 
