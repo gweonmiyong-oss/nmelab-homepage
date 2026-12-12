@@ -749,6 +749,8 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
         c = i4; r = 0;
       } else if (cfg.layout === 'grid') {
         c = Math.floor(i4 / rows); r = i4 % rows;
+        var rem = chars.length - (cols - 1) * rows;
+        if (c === cols - 1 && rem < rows) { r = r + (rows - rem) / 2; }
       } else {
         c = 0; r = i4;
       }
