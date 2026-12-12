@@ -140,7 +140,7 @@
 .st-tchip[aria-pressed="true"]{background:var(--redsoft);border-color:var(--redline);color:var(--red)}
 .st-inkdots{display:flex;gap:6px;margin-left:auto}
 .st-dot{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.10);flex:none}
-.st-dot[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink2)}
+.st-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink2);transform:scale(1.08)}
 
 /* 슬라이더 */
 .st-slide{margin-top:2px}
@@ -955,8 +955,8 @@ button{background:none;border:0;cursor:pointer}
       seal: state.mode === 'seal',
       jik: state.mode === 'jik',
       sign: state.mode === 'sign',
-      draw: state.signMode === 'draw',
-      type: state.signMode === 'type'
+      draw: state.mode === 'sign' && state.signMode === 'draw',
+      type: state.mode === 'sign' && state.signMode === 'type'
     };
     t.text = (state.mode !== 'sign') || state.signMode === 'type';
     t.stamp = state.mode !== 'sign';
