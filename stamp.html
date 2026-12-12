@@ -656,7 +656,7 @@ button{background:none;border:0;cursor:pointer}
 
   function innerBox(g, w) {
     if (g.kind === 'rect') {
-      var m = Math.max(w / 2, 0) + S * 0.045;
+      var m = Math.max(w / 2, 0) + S * 0.055;
       return { x:g.x + m, y:g.y + m, w:g.w - m * 2, h:g.h - m * 2 };
     }
     var hw = g.rx - Math.max(w / 2, 0) - S * 0.022;
@@ -735,7 +735,7 @@ button{background:none;border:0;cursor:pointer}
     var cellH = box.h / n;
     for (var i = 0; i < n; i++) {
       drawGlyph(ctx, chars[i], box.x + box.w / 2, box.y + cellH * (i + 0.5),
-        box.w * 0.94, cellH * 0.99, state.font.seal, state.weight.seal, state.rotSeal,
+        box.w * 0.88, cellH * 0.94, state.font.seal, state.weight.seal, state.rotSeal,
         state.ink, inkAlpha(), state.size.seal / 100);
     }
   }
@@ -767,7 +767,7 @@ button{background:none;border:0;cursor:pointer}
       var startX = box.x + (box.w - rowW) / 2;
       for (var c = 0; c < row.length; c++) {
         drawGlyph(ctx, row[c], startX + cw * (c + 0.5), box.y + chh * (r + 0.5),
-          cw * 0.84, chh * 0.84, state.font.jik, state.weight.jik, state.rot,
+          cw * 0.74, chh * 0.74, state.font.jik, state.weight.jik, state.rot,
           state.ink, inkAlpha(), state.size.jik / 100);
       }
     }
