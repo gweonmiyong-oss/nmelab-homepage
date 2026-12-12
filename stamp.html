@@ -624,9 +624,10 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
 
     var ink = cfg.color;
     var k = W / BASE;
-    var m = W * 0.042;
+    var m = W * 0.07;
     var sw = Math.max(cfg.thickness * 4.2 * k, W * 0.006);
     var padIn = cfg.pad * 13 * k;
+    var lay = cfg.layout;
 
     ctx.strokeStyle = ink;
     ctx.fillStyle = ink;
@@ -636,13 +637,19 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
 
     var box;
 
+    var bw, bh;
+
     if (cfg.shape === 'circle') {
       var r = W / 2 - m - sw / 2;
       ctx.beginPath();
       ctx.arc(W / 2, W / 2, r, 0, Math.PI * 2);
       ctx.stroke();
       var rIn = Math.max(r - sw / 2 - padIn, W * 0.06);
-      box = { x: W / 2 - rIn * 0.68, y: W / 2 - rIn * 0.85, w: rIn * 1.36, h: rIn * 1.70 };
+      if (lay === 'row') { bw = rIn * 1.36; bh = rIn * 0.92; }
+      else if (lay === 'grid') { bw = rIn * 1.14; bh = rIn * 1.18; }
+      else if (lay === 'wrap') { bw = rIn * 1.30; bh = rIn * 1.30; }
+      else { bw = rIn * 1.04; bh = rIn * 1.20; }
+      box = { x: W / 2 - bw / 2, y: W / 2 - bh / 2, w: bw, h: bh };
 
     } else if (cfg.shape === 'ellipse') {
       var ea = W / 2 - m - sw / 2;
@@ -652,14 +659,21 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
       ctx.stroke();
       var ai = Math.max(ea - sw / 2 - padIn, W * 0.06);
       var bi = Math.max(eb - sw / 2 - padIn, W * 0.04);
-      box = { x: W / 2 - ai * 0.92, y: W / 2 - bi * 0.88, w: ai * 1.84, h: bi * 1.76 };
+      if (lay === 'row') { bw = ai * 1.56; bh = bi * 1.22; }
+      else if (lay === 'grid') { bw = ai * 1.30; bh = bi * 1.36; }
+      else { bw = ai * 0.92; bh = bi * 1.30; }
+      box = { x: W / 2 - bw / 2, y: W / 2 - bh / 2, w: bw, h: bh };
 
     } else {
       var s = W - 2 * m;
       roundRect(ctx, W / 2 - s / 2, W / 2 - s / 2, s, s, s * 0.06);
       ctx.stroke();
       var inn = Math.max(s - sw - 2 * padIn, W * 0.1);
-      box = { x: W / 2 - inn / 2, y: W / 2 - inn / 2, w: inn, h: inn };
+      if (lay === 'row') { bw = inn * 0.94; bh = inn * 0.58; }
+      else if (lay === 'grid') { bw = inn * 0.92; bh = inn * 0.92; }
+      else if (lay === 'wrap') { bw = inn * 0.94; bh = inn * 0.90; }
+      else { bw = inn * 0.9; bh = inn * 0.96; }
+      box = { x: W / 2 - bw / 2, y: W / 2 - bh / 2, w: bw, h: bh };
     }
 
     var fontCss = (FONTS[cfg.font] || FONTS.dohyeon).css;
