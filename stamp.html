@@ -927,6 +927,9 @@ input[type="range"]:focus-visible{outline:2px solid var(--green);outline-offset:
       if (!state.text || state.text === prev.sample) {
         state.text = cfg.sample;
       }
+      if (state.text.length > cfg.max) {
+        state.text = state.text.slice(0, cfg.max);
+      }
       state.shape = cfg.shape;
       state.layout = cfg.layout;
       state.suffix = '';
