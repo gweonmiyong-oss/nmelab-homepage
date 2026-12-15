@@ -19,17 +19,19 @@
       try { path = decodeURIComponent(raw); } catch (e) {}
       var lower = path.toLowerCase();
       var base = lower.indexOf("/nmelab-homepage") === 0 ? "/nmelab-homepage/" : "/";
-      var hash = "";
+      var dest = "";
       if (lower.indexOf("자격") !== -1 || lower.indexOf("마스터") !== -1 || lower.indexOf("시니어") !== -1 || lower.indexOf("문해") !== -1 || lower.indexOf("qual") !== -1) {
-        hash = "#qualification";
+        dest = "qualification.html";
+      } else if (lower.indexOf("질문") !== -1 || lower.indexOf("faq") !== -1 || lower.indexOf("qna") !== -1) {
+        dest = "faq.html";
       } else if (lower.indexOf("교육과정") !== -1 || lower.indexOf("과정") !== -1 || lower.indexOf("course") !== -1 || lower.indexOf("challenge") !== -1) {
-        hash = "#courses";
+        dest = "#courses";
       } else if (lower.indexOf("강사") !== -1 || lower.indexOf("instructor") !== -1) {
-        hash = "#instructor";
+        dest = "#instructor";
       } else if (lower.indexOf("문의") !== -1 || lower.indexOf("예약") !== -1 || lower.indexOf("book") !== -1 || lower.indexOf("contact") !== -1 || lower.indexOf("forum") !== -1) {
-        hash = "#contact";
+        dest = "#contact";
       }
-      var target = base + hash;
+      var target = base + dest;
       window.location.replace(target);
     })();
   </script>
